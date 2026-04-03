@@ -1,0 +1,12 @@
+{
+  "name": "encrypted-timeseries-emitter",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.0"
+  }
+}

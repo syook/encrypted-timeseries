@@ -1,0 +1,49 @@
+services:
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  listener:
+    build: ./listener
+    depends_on:
+      - mongo
+    ports:
+      - "4000:4000"
+      - "3001:3001"
+    environment:
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      LISTENER_TCP_HOST: 0.0.0.0
+      LISTENER_TCP_PORT: 4000
+      LISTENER_SOCKET_PORT: 3001
+      MONGODB_URI: mongodb://mongo:27017
+      MONGODB_DB: encrypted_timeseries
+      MONGODB_COLLECTION: encrypted_minute_records
+      STATS_INTERVAL_MS: 1000
+      BATCH_FLUSH_INTERVAL_MS: 2000
+      CORS_ORIGIN: "*"
+
+  emitter:
+    build: ./emitter
+    depends_on:
+      - listener
+    environment:
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY}
+      LISTENER_HOST: listener
+      LISTENER_PORT: 4000
+      EMIT_INTERVAL_MS: 10000
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      - listener
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_SOCKET_IO_URL: http://localhost:3001
+
+volumes:
+  mongo_data:
+

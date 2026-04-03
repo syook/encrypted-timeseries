@@ -1,0 +1,16 @@
+{
+  "name": "encrypted-timeseries-listener",
+  "version": "0.1.0",
+  "private": true,
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/crypto.test.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.0",
+    "express": "^4.19.2",
+    "mongodb": "^6.6.2",
+    "socket.io": "^4.7.5"
+  }
+}
