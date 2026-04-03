@@ -1,0 +1,17 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+COPY package.json ./
+RUN npm install
+
+COPY src ./src
+
+ENV LISTENER_TCP_HOST=0.0.0.0
+ENV LISTENER_TCP_PORT=4000
+ENV LISTENER_SOCKET_PORT=3001
+
+EXPOSE 4000 3001
+
+CMD ["npm", "start"]
+
